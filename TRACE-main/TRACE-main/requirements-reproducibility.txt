@@ -1,3 +1,0 @@
-# Direct dependency versions used for the recorded reference aggregates.
-networkx==2.8.8
-matplotlib==3.10.8
