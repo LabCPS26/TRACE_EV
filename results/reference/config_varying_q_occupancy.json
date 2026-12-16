@@ -1,0 +1,93 @@
+{
+  "values": [
+    2,
+    4,
+    6,
+    8
+  ],
+  "runs": 10,
+  "ev": 50,
+  "q": 5,
+  "stations": 30,
+  "occupancy": "5/6",
+  "seed": 123,
+  "init": "pcl",
+  "base_file": "jd200_1",
+  "data_dir": "data",
+  "synthetic": false,
+  "time_scale": 1.0,
+  "distance_scale": 1.0,
+  "max_wait_minutes": 15.0,
+  "output_dir": "results/reproduced",
+  "no_plots": true,
+  "sweep": "q_occupancy",
+  "methods": [
+    "PCL",
+    "PCD",
+    "PCG",
+    "V2VDisCS",
+    "OPTIMAL",
+    "OPTIMAL_DISTANCE",
+    "TRACE"
+  ],
+  "settings": [
+    {
+      "value": 2,
+      "ev_count": 50,
+      "slots_per_point": 2,
+      "total_slots": 60,
+      "occupancy": 0.8333333333333334
+    },
+    {
+      "value": 4,
+      "ev_count": 100,
+      "slots_per_point": 4,
+      "total_slots": 120,
+      "occupancy": 0.8333333333333334
+    },
+    {
+      "value": 6,
+      "ev_count": 150,
+      "slots_per_point": 6,
+      "total_slots": 180,
+      "occupancy": 0.8333333333333334
+    },
+    {
+      "value": 8,
+      "ev_count": 200,
+      "slots_per_point": 8,
+      "total_slots": 240,
+      "occupancy": 0.8333333333333334
+    }
+  ],
+  "occupancy_policy": "exact integer EV count; no rounding",
+  "coalition_source": {
+    "method": "PCL/PCD/PCG",
+    "implementation": "anonymous review version"
+  },
+  "v2v_source": {
+    "method": "V2VDisCS",
+    "implementation": "anonymous review version"
+  },
+  "v2v_scoring": "original weighted normalized price, reliability=1, positive rate, floored travel, charge=1",
+  "v2v_random_inputs": "price/network seed+4000000, weights seed+5000000; normalized Python uniform draws",
+  "v2v_price_ranges": "regular in-network [0.2,0.25], partner [0.3,0.45]; fast in-network [0.4,0.5], partner [0.5,0.7]",
+  "coalition_objectives": {
+    "PCD": "maximum charging energy in energy/deadline order",
+    "PCG": "energy/deadline greedy with cumulative deadline tests",
+    "PCL": "original feasible/infeasible coalition utility with swaps and removals"
+  },
+  "baseline_completion": "preserve raw matches; unmatched EV-ID order, nearest free slot by distance",
+  "baseline_slot_mapping": "selector output order to slot index order; no availability optimization",
+  "charging_parameters": "upstream EV ranges, seed+3000000; point rates 1 or 2, point free time 0",
+  "pcd_corrections": "explicit count state and preserved skip states",
+  "objective": "min sum max(travel, slot availability)",
+  "time_unit": "minutes",
+  "runtime_unit": "milliseconds",
+  "preference": "distance only; point ID breaks ties",
+  "availability": "uniform [1, 15] minutes, fixed per instance; independent of travel maximum",
+  "participation": "all EVs",
+  "initialization": "PCL_NEAREST_COMPLETION",
+  "runtime_ms": "method only; TRACE excludes initialization",
+  "pipeline_runtime_ms": "TRACE includes PCL initialization when selected; other methods equal runtime_ms"
+}
